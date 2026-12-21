@@ -1,0 +1,15 @@
+{
+  "name": "agent-ontology-kit",
+  "version": "1.0.0",
+  "description": "A portable project registry and evidence trail for AI assistants.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": { "agent-ontology-kit": "kit.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node kit.mjs demo",
+    "check": "node --test && node kit.mjs verify"
+  }
+}

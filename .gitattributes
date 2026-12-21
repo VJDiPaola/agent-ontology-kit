@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+open-me.html linguist-generated=true
+example/brief.md linguist-generated=true
+docs/registry.schema.json linguist-generated=true
+docs/history-prompt.md linguist-generated=true

@@ -1,0 +1,23 @@
+{
+  "format": "ontology-draft-v1",
+  "assistant": "Notebook assistant",
+  "example": true,
+  "reviewed": ["Six field notes and the newsletter archive, March through April 2026"],
+  "gaps": ["No access to the booking desk or the test repository."],
+  "projects": [
+    {
+      "name": "Owl Club",
+      "externalIds": ["field/17"],
+      "summary": "A group organizing evening walks for neighbors.",
+      "reference": "Walk announcement draft, April 10",
+      "sources": [
+        {
+          "topic": "Booking status",
+          "name": "Friday newsletter",
+          "location": "Newsletter archive / April 10"
+        }
+      ],
+      "questions": ["The newsletter says “open soon.” Has the organizer opened the booking desk?"]
+    }
+  ]
+}

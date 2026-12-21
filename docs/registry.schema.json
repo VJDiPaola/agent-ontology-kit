@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/VJDiPaola/agent-ontology-kit/main/docs/registry.schema.json",
+  "title": "Agent Ontology Kit registry",
+  "$defs": {
+    "line": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029\\u202a-\\u202e\\u2066-\\u2069])\\S(.*\\S)?$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "projectId": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^project:[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "sourceId": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^source:[a-z0-9]+(-[a-z0-9]+)*$"
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "example",
+    "rules",
+    "projects",
+    "sources"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/line"
+      },
+      "uniqueItems": true
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "aliases",
+          "externalIds",
+          "summary",
+          "topics",
+          "receipts",
+          "limits",
+          "questions",
+          "related"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/projectId"
+          },
+          "name": {
+            "$ref": "#/$defs/line"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/line"
+            },
+            "uniqueItems": true
+          },
+          "externalIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/line"
+            },
+            "uniqueItems": true
+          },
+          "summary": {
+            "$ref": "#/$defs/line"
+          },
+          "workspace": {
+            "$ref": "#/$defs/line"
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "question",
+                "answer"
+              ],
+              "properties": {
+                "question": {
+                  "$ref": "#/$defs/line"
+                },
+                "answer": {
+                  "$ref": "#/$defs/line"
+                },
+                "decided": {
+                  "$ref": "#/$defs/date"
+                }
+              }
+            }
+          },
+          "topics": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "topic",
+                "source"
+              ],
+              "properties": {
+                "topic": {
+                  "$ref": "#/$defs/line"
+                },
+                "source": {
+                  "$ref": "#/$defs/sourceId"
+                },
+                "lastVerified": {
+                  "$ref": "#/$defs/date"
+                }
+              }
+            }
+          },
+          "receipts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "level",
+                "confidence",
+                "claim",
+                "source",
+                "reference",
+                "occurred",
+                "checked"
+              ],
+              "properties": {
+                "level": {
+                  "enum": [
+                    "idea",
+                    "draft",
+                    "local",
+                    "deployed",
+                    "live",
+                    "adopted",
+                    "impact"
+                  ]
+                },
+                "confidence": {
+                  "enum": [
+                    "primary",
+                    "provisional",
+                    "superseded"
+                  ]
+                },
+                "claim": {
+                  "$ref": "#/$defs/line"
+                },
+                "source": {
+                  "$ref": "#/$defs/sourceId"
+                },
+                "reference": {
+                  "$ref": "#/$defs/line"
+                },
+                "occurred": {
+                  "$ref": "#/$defs/date"
+                },
+                "checked": {
+                  "$ref": "#/$defs/date"
+                }
+              }
+            }
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/line"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/line"
+            },
+            "uniqueItems": true
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/projectId"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "location"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/sourceId"
+          },
+          "name": {
+            "$ref": "#/$defs/line"
+          },
+          "location": {
+            "$ref": "#/$defs/line"
+          },
+          "mirrorOf": {
+            "$ref": "#/$defs/sourceId"
+          }
+        }
+      }
+    }
+  }
+}

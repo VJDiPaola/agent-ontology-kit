@@ -1,0 +1,28 @@
+# Real maps belong outside this checkout.
+.agent-ontology-kit/
+*.json
+!package.json
+!example/registry.json
+!docs/registry.schema.json
+!example/drafts/studio.draft.json
+!example/drafts/notebook.draft.json
+!example/drafts/planner.draft.json
+*.draft.json.bak
+*.review.json
+review.html
+# A copied export can contain the complete private map and scoped briefs.
+open-me.html
+!/open-me.html
+brief-*.md
+checkout.txt
+revision-*/
+drafts-private/
+out/
+private/
+*.local.*
+.env*
+node_modules/
+output/
+.playwright-cli/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,35 @@
+{
+  "format": "ontology-draft-v1",
+  "assistant": "Studio assistant",
+  "example": true,
+  "reviewed": ["14 project sessions, February through April 2026", "Walk form repository and test notes"],
+  "gaps": ["The organizer's workbook was unavailable."],
+  "rules": ["Ask the organizer before contacting guests."],
+  "projects": [
+    {
+      "name": "Nightjar Walks",
+      "aliases": ["Owl Club", "Lantern"],
+      "externalIds": ["field/17"],
+      "summary": "A neighborhood group is testing a booking form for evening bird walks.",
+      "workspace": "Field projects / Nightjar",
+      "reference": "Form review, April 9",
+      "sources": [
+        {
+          "topic": "Form tests",
+          "name": "Form test log",
+          "location": "Field projects / Nightjar / Test runs",
+          "evidence": [
+            {
+              "level": "local",
+              "claim": "The booking form passed a local test with three fictional guests.",
+              "reference": "Run 17, signup and cancellation",
+              "occurred": "2026-04-08",
+              "checked": "2026-04-09"
+            }
+          ]
+        }
+      ],
+      "limits": ["A test with fictional guests does not establish real bookings."]
+    }
+  ]
+}

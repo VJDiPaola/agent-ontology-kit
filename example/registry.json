@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "example": true,
+  "rules": [
+    "Ask the organizer before announcing a date, contacting guests or accepting a booking."
+  ],
+  "projects": [
+    {
+      "id": "project:nightjar",
+      "name": "Nightjar Walks",
+      "aliases": ["Owl Club", "Lantern"],
+      "externalIds": ["field/17"],
+      "summary": "A neighborhood group is testing a booking form for evening bird walks.",
+      "workspace": "Field projects / Nightjar",
+      "topics": [
+        { "topic": "Booking status", "source": "source:desk" },
+        { "topic": "Form tests", "source": "source:test-log" }
+      ],
+      "receipts": [
+        {
+          "level": "local",
+          "confidence": "primary",
+          "claim": "The booking form passed a local test with three fictional guests.",
+          "source": "source:test-log",
+          "reference": "Run 17, signup and cancellation",
+          "occurred": "2026-04-08",
+          "checked": "2026-04-09"
+        }
+      ],
+      "limits": ["Do not say bookings are open or that real guests have signed up."],
+      "questions": ["The newsletter says “open soon.” Has the organizer opened the booking desk?"],
+      "related": ["project:supper"]
+    },
+    {
+      "id": "project:supper",
+      "name": "Lantern Supper",
+      "aliases": ["Lantern", "Long Table"],
+      "externalIds": ["events/32"],
+      "summary": "A volunteer team hosts a monthly supper after the neighborhood walk.",
+      "workspace": "Community calendar / Suppers",
+      "topics": [
+        { "topic": "Attendance", "source": "source:door" },
+        { "topic": "Venue confirmation", "source": "source:venue" }
+      ],
+      "receipts": [
+        {
+          "level": "adopted",
+          "confidence": "primary",
+          "claim": "Twelve guests checked in at the April supper.",
+          "source": "source:door",
+          "reference": "April tally, final row",
+          "occurred": "2026-04-11",
+          "checked": "2026-04-12"
+        },
+        {
+          "level": "draft",
+          "confidence": "provisional",
+          "claim": "The hall may be available in May.",
+          "source": "source:venue",
+          "reference": "Pencil hold, May column",
+          "occurred": "2026-04-12",
+          "checked": "2026-04-13"
+        }
+      ],
+      "limits": ["Attendance in April says nothing about May reservations or repeat guests."],
+      "questions": ["Is the May hold confirmed?"],
+      "related": []
+    }
+  ],
+  "sources": [
+    { "id": "source:desk", "name": "Booking desk", "location": "Organizer workbook / Walks / Availability" },
+    { "id": "source:roundup", "name": "Friday newsletter", "location": "Newsletter archive / April 10", "mirrorOf": "source:desk" },
+    { "id": "source:test-log", "name": "Form test log", "location": "Field projects / Nightjar / Test runs" },
+    { "id": "source:door", "name": "Door count", "location": "Supper team / Check-in totals" },
+    { "id": "source:venue", "name": "Hall ledger", "location": "Events desk / Room holds" }
+  ]
+}

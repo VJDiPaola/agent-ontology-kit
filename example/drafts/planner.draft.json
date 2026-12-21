@@ -1,0 +1,49 @@
+{
+  "format": "ontology-draft-v1",
+  "assistant": "Planning assistant",
+  "example": true,
+  "reviewed": ["19 planning sessions and two organizer workbooks, January through April 2026"],
+  "gaps": ["Earlier work is outside the available history."],
+  "projects": [
+    {
+      "name": "Nightjar Walks",
+      "externalIds": ["field/17"],
+      "summary": "The neighborhood bird walk program.",
+      "reference": "Organizer handoff, April 11",
+      "sources": [
+        {
+          "topic": "Booking status",
+          "name": "Booking desk",
+          "location": "Organizer workbook / Walks / Availability",
+          "copies": [{"name": "Friday newsletter", "location": "Newsletter archive / April 10"}]
+        }
+      ],
+      "related": ["Lantern Supper"]
+    },
+    {
+      "name": "Lantern Supper",
+      "aliases": ["Lantern", "Long Table"],
+      "externalIds": ["events/32"],
+      "summary": "A volunteer team hosts a monthly supper after the neighborhood walk.",
+      "reference": "Supper committee notes, April 12",
+      "sources": [
+        {
+          "topic": "Attendance",
+          "name": "Door count",
+          "location": "Supper team / Check-in totals",
+          "evidence": [
+            {
+              "level": "adopted",
+              "claim": "Twelve guests checked in at the April supper.",
+              "reference": "April tally, final row",
+              "occurred": "2026-04-11",
+              "checked": "2026-04-12"
+            }
+          ]
+        }
+      ],
+      "limits": ["Attendance in April says nothing about May reservations."],
+      "questions": ["Is the May hold confirmed?"]
+    }
+  ]
+}
